@@ -1,0 +1,9 @@
+From: Alice <alice@example.org>
+To: Daniel <daniel@example.org>
+Subject: self reference is best reference
+Message-ID: <mid-loop-00@example.org>
+In-Reply-To: <mid-loop-00@example.org>
+References: <mid-loop-12@example.org>
+Date: Thu, 16 Jun 2018 22:14:41 -0400
+
+This message is in reply to itself
