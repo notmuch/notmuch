@@ -61,6 +61,13 @@ Supported global options for ``notmuch`` include
    string is a permitted and sometimes useful value of *FILE*, which
    tells ``notmuch`` to use only configuration metadata from the database.
 
+.. option:: --profile=PROFILE
+
+   Select among notmuch configurations. This overrides
+   :envvar:`NOTMUCH_PROFILE` for selecting which profile's configuration
+   to use. See :any:`notmuch-config(1)` for details on the profile
+   search order.
+
 .. option:: --uuid=HEX
 
    Enforce that the database UUID (a unique identifier which persists
@@ -69,9 +76,9 @@ Supported global options for ``notmuch`` include
    counts on messages. You can find this UUID using e.g. ``notmuch
    count --lastmod``
 
-All global options except ``--config`` can also be specified after the
-command. For example, ``notmuch subcommand --uuid=HEX`` is equivalent
-to ``notmuch --uuid=HEX subcommand``.
+All global options except ``--config`` and ``--profile`` can also be
+specified after the command. For example, ``notmuch subcommand
+--uuid=HEX`` is equivalent to ``notmuch --uuid=HEX subcommand``.
 
 COMMANDS
 ========
