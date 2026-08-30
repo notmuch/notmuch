@@ -92,6 +92,25 @@ xdg_config () {
     notmuch --config=${CONFIG_PATH} config set database.path
 }
 
+xdg_config_cli () {
+    local profile=${1:-default}
+    local dir
+    backup_config
+    dir="${HOME}/.local/share/notmuch/${profile}"
+    DATABASE_PATH="${dir}"
+    rm -rf "$dir"
+    mkdir -p "$dir"
+    dir="${HOME}/.config/notmuch/${profile}"
+    mkdir -p "${dir}"
+    CONFIG_PATH=$dir/config
+    mv "${NOTMUCH_CONFIG}" "$CONFIG_PATH"
+    unset NOTMUCH_CONFIG
+    XAPIAN_PATH="${DATABASE_PATH}/xapian"
+    notmuch --profile=$profile config set database.mail_root ${TMP_DIRECTORY}/mail
+    notmuch --profile=$profile config set database.path
+    export NOTMUCH_PROFILE=$profile
+}
+
 mailroot_only_config () {
     local dir
 
@@ -105,7 +124,7 @@ mailroot_only_config () {
     mv mail/.notmuch/xapian $DATABASE_PATH
 }
 
-for config in traditional split XDG XDG+profile symlink home_mail maildir_env mailroot_only; do
+for config in traditional split XDG XDG+profile XDG+cli-profile symlink home_mail maildir_env mailroot_only; do
     #start each set of tests with an known set of messages
     add_email_corpus
 
@@ -124,6 +143,10 @@ for config in traditional split XDG XDG+profile symlink home_mail maildir_env ma
 	    ;;
 	XDG+profile)
 	    xdg_config ${RANDOM}
+	    mv mail/.notmuch/xapian $DATABASE_PATH
+	    ;;
+	XDG+cli-profile)
+	    xdg_config_cli ${RANDOM}
 	    mv mail/.notmuch/xapian $DATABASE_PATH
 	    ;;
 	symlink)
