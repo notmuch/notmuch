@@ -353,12 +353,9 @@ function produces a section simply by adding content to the current
 buffer.  A section should not end with an empty line, because a
 newline will be inserted after each section by `notmuch-hello'.
 
-Each function should take no arguments. The return value is
-ignored.
-
-For convenience an element can also be a list of the form (FUNC ARG1
-ARG2 .. ARGN) in which case FUNC will be applied to the rest of the
-list.
+Each element is either a function that takes no arguments, or a list of
+the form (FUNC ARG1 ARG2 .. ARGN) in which case FUNC will be applied to
+the rest of the list.  In either case, the return value is ignored.
 
 A \"Customized tag-list section\" item in the customize-interface
 displays a list of all tags, optionally hiding some of them. It
