@@ -571,7 +571,7 @@ with any properties in the original saved-search.
 
 The values :show-empty-searches, :filter and :filter-count from
 options will be handled as specified for
-`notmuch-hello-insert-searches'. :disable-includes can be used to
+`notmuch-hello-insert-searches'. :disable-excludes can be used to
 turn off the default exclude processing in `notmuch-count(1)'"
   (with-temp-buffer
     (dolist (elem query-list nil)
